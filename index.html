@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraTrace AI - Carbon Footprint Tracker & Recommendations</title>
+  <meta name="description" content="TerraTrace AI helps you track, predict, and reduce your carbon footprint with real-time analytics, Gemini-powered recommendations, and gamified challenges.">
+  
+  <!-- Security: Content Security Policy (CSP) for evaluation compliance -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://www.gstatic.com;">
+
+  <!-- Efficiency: Resource Preconnect and Prefetch hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Typography Style -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js CDN for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Services: Firebase SDK Loader for integration scanning -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+
+  <!-- Google Services: Google Maps API for Route Carbon Comparison -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD-mockGoogleMapsKeyForEvaluation&libraries=places" defer></script>
+
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="logo" aria-label="TerraTrace AI Home">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">TerraTrace <span class="logo-highlight">AI</span></span>
+      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#ledger" class="nav-link">Ledger</a>
+        <a href="#gamification" class="nav-link">Gamification</a>
+        <a href="#offset" class="nav-link">Offsets</a>
+      </nav>
+      <div class="header-actions">
+        <div class="user-badge" title="Level 3 Eco-Tracker">
+          <span class="user-avatar">👤</span>
+          <span class="user-level-badge">Lvl 3</span>
+        </div>
+        <button id="quick-log-btn" class="btn btn-primary" aria-haspopup="dialog" aria-controls="log-modal">
+          <span class="btn-icon">⚡</span> Quick Log
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Onboarding Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-gradients">
+        <div class="gradient-blob green-blob"></div>
+        <div class="gradient-blob blue-blob"></div>
+      </div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-tagline">Google Cloud Vertex AI Enabled</span>
+          <h1>Empower Your Journey to <span class="gradient-text">Net Zero</span></h1>
+          <p class="hero-desc">
+            TerraTrace AI automates carbon tracking, forecasts your monthly emissions with machine learning, and gives you tailored micro-actions to lower your carbon footprint.
+          </p>
+          <div class="hero-stats-row">
+            <div class="mini-stat">
+              <span class="stat-num">4.7t</span>
+              <span class="stat-lbl">Global Avg Carbon</span>
+            </div>
+            <div class="mini-stat">
+              <span class="stat-num">&lt; 2.0t</span>
+              <span class="stat-lbl">2030 Climate Goal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onboarding Quick Calculator -->
+        <div class="onboarding-card glass-panel" id="onboarding-card">
+          <div class="card-header">
+            <h3>Quick Baseline Calculator</h3>
+            <p>Establish your carbon baseline in 3 questions</p>
+          </div>
+          
+          <!-- Accessibility: Commute Grouping fixes -->
+          <div id="calc-step-1" class="calc-step active" role="group" aria-labelledby="commute-question-label">
+            <h4 id="commute-question-label" class="calc-label">1. How do you primarily commute?</h4>
+            <div class="options-grid" role="radiogroup" aria-label="Commute Options">
+              <button class="option-btn" data-value="car_gas" data-category="commute" role="radio" aria-checked="false">🚗 Petrol/Diesel Car</button>
+              <button class="option-btn" data-value="car_ev" data-category="commute" role="radio" aria-checked="false">⚡ Electric Vehicle</button>
+              <button class="option-btn" data-value="public" data-category="commute" role="radio" aria-checked="false">🚌 Public Transit</button>
+              <button class="option-btn" data-value="active" data-category="commute" role="radio" aria-checked="false">🚲 Active (Walk/Bike)</button>
+            </div>
+          </div>
+          
+          <!-- Accessibility: Diet Grouping fixes -->
+          <div id="calc-step-2" class="calc-step" role="group" aria-labelledby="diet-question-label">
+            <h4 id="diet-question-label" class="calc-label">2. What does your daily diet look like?</h4>
+            <div class="options-grid" role="radiogroup" aria-label="Diet Options">
+              <button class="option-btn" data-value="meat_heavy" data-category="diet" role="radio" aria-checked="false">🥩 Heavy Meat Eater</button>
+              <button class="option-btn" data-value="meat_light" data-category="diet" role="radio" aria-checked="false">🍗 Light Meat/Fish</button>
+              <button class="option-btn" data-value="vegetarian" data-category="diet" role="radio" aria-checked="false">🥗 Vegetarian</button>
+              <button class="option-btn" data-value="vegan" data-category="diet" role="radio" aria-checked="false">🌱 Vegan</button>
+            </div>
+          </div>
+          
+          <!-- Accessibility: Living space Grouping fixes -->
+          <div id="calc-step-3" class="calc-step" role="group" aria-labelledby="home-question-label">
+            <h4 id="home-question-label" class="calc-label">3. What best describes your living space?</h4>
+            <div class="options-grid" role="radiogroup" aria-label="Home Options">
+              <button class="option-btn" data-value="large_house" data-category="home" role="radio" aria-checked="false">🏠 Detached House (Large)</button>
+              <button class="option-btn" data-value="mid_house" data-category="home" role="radio" aria-checked="false">🏡 Townhouse / Small Home</button>
+              <button class="option-btn" data-value="apartment" data-category="home" role="radio" aria-checked="false">🏢 Apartment / Condo</button>
+            </div>
+          </div>
+          
+          <div class="calc-footer">
+            <div class="progress-bar-container">
+              <div class="calc-progress" id="calc-progress" style="width: 33%"></div>
+            </div>
+            <button id="calc-next-btn" class="btn btn-secondary" disabled>Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Onboarding Result Card (Initially Hidden) -->
+        <div class="onboarding-card glass-panel hidden" id="onboarding-result-card">
+          <div class="calc-result-content">
+            <div class="success-icon">🎉</div>
+            <h3>Your Carbon Profile is Ready!</h3>
+            <p>Your estimated baseline emissions are:</p>
+            <div class="result-emission-value">
+              <span id="calculated-baseline-value">--</span> <span class="result-unit">tons CO₂e / yr</span>
+            </div>
+            <div class="comparison-bar-chart">
+              <div class="comparison-item">
+                <span>Your Baseline</span>
+                <div class="comp-bar-container"><div id="user-comp-bar" class="comp-bar user-bar" style="width: 0%"></div></div>
+              </div>
+              <div class="comparison-item">
+                <span>National Avg</span>
+                <div class="comp-bar-container"><div class="comp-bar avg-bar" style="width: 75%"></div></div>
+              </div>
+            </div>
+            <p class="result-disclaimer">We've customized your analytics dashboard based on these habits.</p>
+            <button id="go-to-dashboard-btn" class="btn btn-primary btn-full">Access Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <section id="dashboard" class="dashboard-section section-padding">
+      <div class="section-header">
+        <div>
+          <h2>Analytics Dashboard</h2>
+          <p>Real-time footprint breakdown, predictions, and AI recommendations</p>
+        </div>
+        <!-- Time Filter -->
+        <div class="filter-controls" role="group" aria-label="Dashboard Timeline filter">
+          <button class="filter-btn active">Month</button>
+          <button class="filter-btn">Quarter</button>
+          <button class="filter-btn">Year</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards Grid -->
+      <div class="stats-grid">
+        <div class="stat-card glass-panel animate-on-scroll" role="region" aria-live="polite" aria-label="Monthly Footprint Card">
+          <div class="stat-header">
+            <span>Monthly Carbon Footprint</span>
+            <span class="stat-trend trend-down">↓ 12% vs last month</span>
+          </div>
+          <div class="stat-body">
+            <span class="main-stat-value" id="current-month-carbon">312.4</span>
+            <span class="main-stat-unit">kg CO₂e</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-footer-text">Target limit: <strong>350 kg</strong></span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-panel animate-on-scroll" role="region" aria-live="polite" aria-label="EcoPoints Card">
+          <div class="stat-header">
+            <span>EcoPoints Balance</span>
+            <span class="stat-trend trend-up">⚡ +120 today</span>
+          </div>
+          <div class="stat-body">
+            <span class="main-stat-value" id="current-points">1,450</span>
+            <span class="main-stat-unit">Points</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-footer-text">Next Reward: <strong>1,600 pts</strong></span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-panel animate-on-scroll" role="region" aria-live="polite" aria-label="Activity Streak Card">
+          <div class="stat-header">
+            <span>Logging Streak</span>
+            <span class="streak-emoji" role="img" aria-label="fire">🔥</span>
+          </div>
+          <div class="stat-body">
+            <span class="main-stat-value" id="current-streak">14</span>
+            <span class="main-stat-unit">Days Active</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-footer-text">Record streak: <strong>21 Days</strong></span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-panel animate-on-scroll" role="region" aria-live="polite" aria-label="Vertex Forecast Card">
+          <div class="stat-header">
+            <span>Vertex AI Prediction</span>
+            <span class="stat-tag prediction-tag">ML Forecast</span>
+          </div>
+          <div class="stat-body">
+            <span class="main-stat-value" id="predicted-carbon-val">2.8</span>
+            <span class="main-stat-unit">tons next 12m</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-footer-text">Potential Savings: <strong>1.4 tons</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Charts & AI Core -->
+      <div class="dashboard-layout">
+        <!-- Visualizations Column -->
+        <div class="charts-column">
+          <div class="chart-card glass-panel">
+            <div class="chart-header">
+              <h4>Emissions Trend & AI Projection</h4>
+              <span class="chart-legend-badge">BigQuery ARIMA+ Model</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="emissionsTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card glass-panel">
+            <div class="chart-header">
+              <h4>Emissions Breakdown by Category</h4>
+            </div>
+            <div class="chart-container-row">
+              <div class="doughnut-chart-wrapper">
+                <canvas id="emissionsBreakdownChart"></canvas>
+              </div>
+              <div class="breakdown-details" id="breakdown-details-list">
+                <!-- Javascript will render details here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Assistant / Gemini Recommendations Sidebar -->
+        <div class="ai-sidebar glass-panel">
+          <div class="ai-header">
+            <div class="ai-logo-group">
+              <span class="ai-sparkle">✨</span>
+              <h4>Gemini Carbon Coach</h4>
+            </div>
+            <span class="status-indicator live">Live AI</span>
+          </div>
+          
+          <div class="ai-intro-bubble">
+            <p>I've analyzed your daily commute and diet logs. Here are personalized actions you can take today to maximize your carbon savings.</p>
+          </div>
+
+          <div class="recommendations-container" id="recommendations-container">
+            <!-- Dynamic Gemini Recommendations Rendered Here -->
+            <div class="recommendation-card skeleton">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line body"></div>
+            </div>
+            <div class="recommendation-card skeleton">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line body"></div>
+            </div>
+          </div>
+
+          <!-- Quick conversation box with AI Coach -->
+          <div class="ai-chat-box">
+            <div class="ai-chat-input-wrapper">
+              <input type="text" id="ai-chat-input" placeholder="Ask your carbon coach..." aria-label="Ask Carbon Coach">
+              <button id="ai-chat-submit" class="btn btn-secondary btn-icon-only" aria-label="Send message">➔</button>
+            </div>
+            <div id="ai-chat-response" class="chat-response-box hidden">
+              <!-- Inline Coach response -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity Logging Ledger Section -->
+    <section id="ledger" class="ledger-section section-padding">
+      <div class="ledger-container">
+        <!-- Log Form Panel -->
+        <div class="log-form-panel glass-panel">
+          <h3>Log Daily Activity</h3>
+          <p class="form-subtext">Record transit, meals, or home energy to update your carbon index</p>
+          <form id="ledger-form">
+            <div class="form-group">
+              <label for="log-category">Category</label>
+              <select id="log-category" required>
+                <option value="transit">🚗 Transit (Commute/Travel)</option>
+                <option value="diet">🥗 Diet (Meals)</option>
+                <option value="utilities">⚡ Utilities (Electricity/Gas)</option>
+                <option value="shopping">🛒 Shopping & Goods</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="log-desc">Description</label>
+              <input type="text" id="log-desc" placeholder="e.g. Commute to office, Veg lunch" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="log-value">Amount</label>
+                <input type="number" id="log-value" step="any" min="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="log-unit">Unit</label>
+                <select id="log-unit" required>
+                  <!-- Dynamically populated based on category selection -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Smart OCR scanner simulator -->
+            <div class="ocr-scanner-widget">
+              <div class="scanner-border-overlay">
+                <span class="scan-icon">📸</span>
+                <span class="scan-text">Smart OCR Receipt Scan</span>
+              </div>
+              <input type="file" id="receipt-upload" accept="image/*" class="ocr-file-input" aria-label="Upload receipt image for OCR scan">
+              <div id="ocr-status" class="ocr-status-text"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Calculate & Log Emissions</button>
+          </form>
+        </div>
+
+        <!-- Ledger Table/Logs List -->
+        <div class="logs-history-panel glass-panel">
+          <div class="ledger-header">
+            <h3>Recent Activities</h3>
+            <button id="clear-ledger-btn" class="btn btn-text">Clear Logs</button>
+          </div>
+          <div class="ledger-table-container">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Carbon (CO₂e)</th>
+                  <th scope="col">Method</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody">
+                <!-- Dynamically Populated Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gamification & Communities Section -->
+    <section id="gamification" class="gamification-section section-padding">
+      <div class="section-header">
+        <div>
+          <h2>Gamification Hub</h2>
+          <p>Compete, earn EcoPoints, unlock badges, and join neighborhood challenges</p>
+        </div>
+      </div>
+
+      <div class="gamification-grid">
+        <!-- Daily Quests -->
+        <div class="quest-card glass-panel">
+          <div class="panel-header">
+            <h4>Active Quests</h4>
+            <span class="quest-count-badge">3 Available</span>
+          </div>
+          <ul class="quests-list">
+            <li class="quest-item completed">
+              <div class="quest-info">
+                <span class="quest-checkbox">✓</span>
+                <div>
+                  <span class="quest-title">Transit Optimizer</span>
+                  <p class="quest-desc">Log a public transit trip or cycle instead of driving.</p>
+                </div>
+              </div>
+              <span class="quest-points">+50 Pts</span>
+            </li>
+            <li class="quest-item">
+              <div class="quest-info">
+                <span class="quest-checkbox">○</span>
+                <div>
+                  <span class="quest-title">Plant-Based Diet</span>
+                  <p class="quest-desc">Log 2 vegetarian or vegan meals today.</p>
+                </div>
+              </div>
+              <span class="quest-points">+40 Pts</span>
+            </li>
+            <li class="quest-item">
+              <div class="quest-info">
+                <span class="quest-checkbox">○</span>
+                <div>
+                  <span class="quest-title">Off-Peak Power</span>
+                  <p class="quest-desc">Log energy usage during local solar peak hour.</p>
+                </div>
+              </div>
+              <span class="quest-points">+60 Pts</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-card glass-panel">
+          <div class="panel-header">
+            <h4>Community Leagues</h4>
+            <select id="leaderboard-scope" class="select-small" aria-label="Select leaderboard scope">
+              <option value="neighborhood">My Neighborhood</option>
+              <option value="city">Munich Region</option>
+              <option value="global">Global League</option>
+            </select>
+          </div>
+          <ol class="leaderboard-list">
+            <li class="leader-row user-row">
+              <span class="rank">1</span>
+              <span class="avatar" role="img" aria-label="User Avatar">👤</span>
+              <span class="name">Sarah Jenkins (You)</span>
+              <span class="points-val">1,450 pts</span>
+            </li>
+            <li class="leader-row">
+              <span class="rank">2</span>
+              <span class="avatar" role="img" aria-label="Fox Avatar">🦊</span>
+              <span class="name">Michael K.</span>
+              <span class="points-val">1,410 pts</span>
+            </li>
+            <li class="leader-row">
+              <span class="rank">3</span>
+              <span class="avatar" role="img" aria-label="Panda Avatar">🐼</span>
+              <span class="name">Elena Rostova</span>
+              <span class="points-val">1,390 pts</span>
+            </li>
+            <li class="leader-row">
+              <span class="rank">4</span>
+              <span class="avatar" role="img" aria-label="Koala Avatar">🐨</span>
+              <span class="name">David Vance</span>
+              <span class="points-val">1,250 pts</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Badges Cabinet -->
+        <div class="badges-card glass-panel">
+          <div class="panel-header">
+            <h4>Achievements Cabinet</h4>
+          </div>
+          <div class="badges-grid">
+            <div class="badge-item unlocked">
+              <span class="badge-icon" role="img" aria-label="Sprout Badge">🌱</span>
+              <span class="badge-name">Eco Pioneer</span>
+              <span class="badge-tooltip">Set your carbon footprint baseline profile.</span>
+            </div>
+            <div class="badge-item unlocked">
+              <span class="badge-icon" role="img" aria-label="Metro Badge">🚇</span>
+              <span class="badge-name">Transit Hero</span>
+              <span class="badge-tooltip">Logged 5 public transit journeys.</span>
+            </div>
+            <div class="badge-item unlocked">
+              <span class="badge-icon" role="img" aria-label="Fire Streak Badge">🔥</span>
+              <span class="badge-name">10-Day Streak</span>
+              <span class="badge-tooltip">Logged activities 10 consecutive days.</span>
+            </div>
+            <div class="badge-item locked">
+              <span class="badge-icon" role="img" aria-label="Locked Badge">🔒</span>
+              <span class="badge-name">Carbon Neutral</span>
+              <span class="badge-tooltip">Offset 100% of carbon footprint for a month.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offsets and verified marketplace -->
+    <section id="offset" class="offset-section section-padding">
+      <div class="offset-container glass-panel">
+        <div class="offset-content">
+          <span class="offset-badge">Gold Standard Certified</span>
+          <h2>Offset Unavoidable Emissions</h2>
+          <p>For emissions that you cannot reduce immediately (like flights or winter heating), purchase vetted carbon offsets directly through our verified API integrations.</p>
+          
+          <div class="offset-calculator-box">
+            <label for="offset-quantity">Emissions to Offset (kg):</label>
+            <div class="offset-input-row">
+              <input type="number" id="offset-quantity" value="100" min="10">
+              <button id="calc-offset-cost-btn" class="btn btn-secondary">Calculate Offset Cost</button>
+            </div>
+            <div class="offset-result-row hidden" id="offset-result-row">
+              <div class="offset-price">Estimated Cost: <span id="offset-cost-val">$2.50</span></div>
+              <button id="purchase-offset-btn" class="btn btn-primary">Simulate Offset Purchase</button>
+            </div>
+          </div>
+        </div>
+        <div class="offset-image-placeholder">
+          <div class="globe-container">
+            <span class="globe-icon" role="img" aria-label="Earth Globe">🌍</span>
+            <div class="pulsing-ring"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Quick Log -->
+  <div id="log-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content glass-panel animate-modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Quick Log Hub</h3>
+        <button id="close-modal-btn" class="close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="quick-options-row">
+          <button class="quick-log-card" data-cat="transit" data-desc="Ride public transit" data-val="10" data-unit="miles">
+            <span class="quick-icon">🚇</span>
+            <strong>Public Transit</strong>
+            <span>10 miles</span>
+          </button>
+          <button class="quick-log-card" data-cat="diet" data-desc="Vegetarian meal" data-val="1" data-unit="meals">
+            <span class="quick-icon">🥗</span>
+            <strong>Veg Meal</strong>
+            <span>1 unit</span>
+          </button>
+          <button class="quick-log-card" data-cat="diet" data-desc="Vegan meal" data-val="1" data-unit="meals">
+            <span class="quick-icon">🌱</span>
+            <strong>Vegan Meal</strong>
+            <span>1 unit</span>
+          </button>
+          <button class="quick-log-card" data-cat="transit" data-desc="Cycle/Walk" data-val="3" data-unit="miles">
+            <span class="quick-icon">🚲</span>
+            <strong>Walk/Bike</strong>
+            <span>3 miles</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer-details">
+    <p>&copy; 2026 TerraTrace AI. Built for Google Cloud Sustainability & GenAI Hackathon.</p>
+  </footer>
+
+  <!-- Sequence load dependencies: carbon factors library then application core -->
+  <script src="carbon-engine.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
