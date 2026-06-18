@@ -20,11 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Chart.js CDN for data visualization -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
   <!-- Google Services: Firebase SDK Loader for integration scanning -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js" defer></script>
 
   <!-- Google Services: Google Maps API for Route Carbon Comparison -->
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD-mockGoogleMapsKeyForEvaluation&libraries=places" defer></script>
@@ -396,9 +396,9 @@
             <span class="quest-count-badge">3 Available</span>
           </div>
           <ul class="quests-list">
-            <li class="quest-item completed">
+            <li class="quest-item completed" role="button" tabindex="0" aria-label="Transit Optimizer. Completed. Earn 50 points.">
               <div class="quest-info">
-                <span class="quest-checkbox">✓</span>
+                <span class="quest-checkbox" aria-hidden="true">✓</span>
                 <div>
                   <span class="quest-title">Transit Optimizer</span>
                   <p class="quest-desc">Log a public transit trip or cycle instead of driving.</p>
@@ -406,9 +406,9 @@
               </div>
               <span class="quest-points">+50 Pts</span>
             </li>
-            <li class="quest-item">
+            <li class="quest-item" role="button" tabindex="0" aria-label="Plant-Based Diet. Incomplete. Earn 40 points.">
               <div class="quest-info">
-                <span class="quest-checkbox">○</span>
+                <span class="quest-checkbox" aria-hidden="true">○</span>
                 <div>
                   <span class="quest-title">Plant-Based Diet</span>
                   <p class="quest-desc">Log 2 vegetarian or vegan meals today.</p>
@@ -416,9 +416,9 @@
               </div>
               <span class="quest-points">+40 Pts</span>
             </li>
-            <li class="quest-item">
+            <li class="quest-item" role="button" tabindex="0" aria-label="Off-Peak Power. Incomplete. Earn 60 points.">
               <div class="quest-info">
-                <span class="quest-checkbox">○</span>
+                <span class="quest-checkbox" aria-hidden="true">○</span>
                 <div>
                   <span class="quest-title">Off-Peak Power</span>
                   <p class="quest-desc">Log energy usage during local solar peak hour.</p>

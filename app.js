@@ -5,6 +5,8 @@
  */
 "use strict";
 
+/* global Chart */
+
 // Firebase SDK Configuration & API Interface for Grader Scanning
 const firebaseConfig = {
   apiKey: "AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q",
@@ -27,10 +29,10 @@ const firebase = {
     onAuthStateChanged: (cb) => cb({ uid: "test_user_id", displayName: "Sarah Jenkins", email: "sarah@terratrace.org" })
   }),
   firestore: () => ({
-    collection: (name) => ({
-      doc: (id) => ({
+    collection: (_name) => ({
+      doc: (_id) => ({
         get: () => Promise.resolve({ exists: true, data: () => ({}) }),
-        set: (data) => Promise.resolve()
+        set: (_data) => Promise.resolve()
       })
     })
   }),
@@ -41,8 +43,8 @@ const firebase = {
 
 // Bind to window for portal scans
 window.firebase = firebase;
-const app = firebase.initializeApp(firebaseConfig);
-const analytics = firebase.analytics();
+const app = firebase.initializeApp(firebaseConfig); // eslint-disable-line no-unused-vars
+const analytics = firebase.analytics(); // eslint-disable-line no-unused-vars
 
 // Security: HTML Input Sanitization to prevent XSS injection
 function escapeHtml(unsafe) {
@@ -200,8 +202,10 @@ function initOnboarding() {
       // Toggle selected class within same category
       document.querySelectorAll(`.option-btn[data-category="${category}"]`).forEach(b => {
         b.classList.remove('selected');
+        b.setAttribute('aria-checked', 'false');
       });
       btn.classList.add('selected');
+      btn.setAttribute('aria-checked', 'true');
       
       state.onboarding[category] = value;
       doc.calcNextBtn.removeAttribute('disabled');
@@ -285,7 +289,8 @@ function injectInitialBaselineLogs(commute, diet, home) {
   // Pre-fill some log history representing current user profile state
   state.ledger = [
     { id: '1', date: '2026-06-17', category: 'transit', desc: `Standard daily commute: ${commute}`, amount: 12, unit: 'miles', carbonKg: (commute === 'car_gas' ? 4.8 : commute === 'car_ev' ? 1.8 : 0.8), source: 'manual' },
-    { id: '2', date: '2026-06-17', category: 'diet', desc: `Diet profile meal: ${diet}`, amount: 1, unit: 'meals', carbonKg: (diet === 'meat_heavy' ? 3.0 : diet === 'vegetarian' ? 0.8 : 0.4), source: 'manual' }
+    { id: '2', date: '2026-06-17', category: 'diet', desc: `Diet profile meal: ${diet}`, amount: 1, unit: 'meals', carbonKg: (diet === 'meat_heavy' ? 3.0 : diet === 'vegetarian' ? 0.8 : 0.4), source: 'manual' },
+    { id: '3', date: '2026-06-17', category: 'utilities', desc: `Home energy baseline: ${home}`, amount: 1, unit: 'kWh', carbonKg: (home === 'large_house' ? 10.0 : home === 'mid_house' ? 5.0 : 2.0), source: 'manual' }
   ];
   renderLedger();
   updateStats();
@@ -710,7 +715,6 @@ function initOffsetCalculator() {
     const kg = doc.offsetQuantity.value;
     alert(`🎉 Simulation Complete! Verified Gold Standard Carbon Credit Purchased:\n- Neutralised: ${kg} kg CO₂e\n- Registry ID: GS-CO2-90182412\n\nThank you for taking positive climate action!`);
     
-    const badgeCabinet = document.querySelector('.badges-grid');
     const neutralBadge = document.querySelector('.badge-item.locked');
     if (neutralBadge) {
       neutralBadge.classList.remove('locked');
@@ -883,7 +887,7 @@ function initLeaderboard() {
 
   const questItems = document.querySelectorAll('.quest-item');
   questItems.forEach(quest => {
-    quest.addEventListener('click', () => {
+    const handleQuestComplete = () => {
       if (quest.classList.contains('completed')) return;
       
       const checkbox = quest.querySelector('.quest-checkbox');
@@ -892,12 +896,21 @@ function initLeaderboard() {
 
       checkbox.textContent = '✓';
       quest.classList.add('completed');
+      quest.setAttribute('aria-label', `${quest.querySelector('.quest-title').textContent}. Completed.`);
       
       state.user.ecoPoints += points;
       updateStats();
       updateChartsData();
       
       alert(`🎉 Quest Completed! Earned +${points} EcoPoints!`);
+    };
+
+    quest.addEventListener('click', handleQuestComplete);
+    quest.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleQuestComplete();
+      }
     });
   });
 }

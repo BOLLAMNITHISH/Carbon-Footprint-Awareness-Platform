@@ -2,6 +2,7 @@
  * TerraTrace AI - Core Carbon Calculation Engine
  * Uses regional emission factors derived from EPA and IPCC Scope 3 guidelines.
  */
+"use strict";
 
 const CARBON_FACTORS = {
   transit: {
