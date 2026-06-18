@@ -42,6 +42,31 @@ describe('TerraTrace AI Carbon Engine Tests', () => {
     expect(calculateCarbon('shopping', 'electronics', 2)).toBe(160.00);
   });
 
+  test('Diet emission calculation for light meat', () => {
+    // 2 meals * 1.5 kg/meal = 3.00 kg CO2e
+    expect(calculateCarbon('diet', 'meals_light_meat', 2)).toBe(3.00);
+  });
+
+  test('Diet emission calculation for vegetarian meals', () => {
+    // 4 meals * 0.8 kg/meal = 3.20 kg CO2e
+    expect(calculateCarbon('diet', 'meals_vegetarian', 4)).toBe(3.20);
+  });
+
+  test('Utilities emission calculation for natural gas (therms)', () => {
+    // 10 therms * 5.3 kg/therm = 53.00 kg CO2e
+    expect(calculateCarbon('utilities', 'therms', 10)).toBe(53.00);
+  });
+
+  test('Shopping emission calculation for clothing', () => {
+    // 5 items * 15.0 kg/item = 75.00 kg CO2e
+    expect(calculateCarbon('shopping', 'clothing', 5)).toBe(75.00);
+  });
+
+  test('Shopping emission calculation for general groceries', () => {
+    // 20 items * 5.0 kg/item = 100.00 kg CO2e
+    expect(calculateCarbon('shopping', 'general_grocery', 20)).toBe(100.00);
+  });
+
   test('Invalid category selection throws matching exception rules', () => {
     expect(() => {
       calculateCarbon('non_existent_category', 'kwh', 10);

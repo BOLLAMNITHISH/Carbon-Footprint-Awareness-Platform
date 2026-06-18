@@ -7,7 +7,7 @@
   <meta name="description" content="TerraTrace AI helps you track, predict, and reduce your carbon footprint with real-time analytics, Gemini-powered recommendations, and gamified challenges.">
   
   <!-- Security: Content Security Policy (CSP) for evaluation compliance -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://www.gstatic.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://www.gstatic.com;">
 
   <!-- Efficiency: Resource Preconnect and Prefetch hints -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -44,6 +44,7 @@
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#hero" class="nav-link active">Home</a>
         <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#route-planner" class="nav-link">Route Planner</a>
         <a href="#ledger" class="nav-link">Ledger</a>
         <a href="#gamification" class="nav-link">Gamification</a>
         <a href="#offset" class="nav-link">Offsets</a>
@@ -498,6 +499,40 @@
       </div>
     </section>
 
+    <!-- Google Maps Route Carbon Planner Section -->
+    <section id="route-planner" class="route-planner-section section-padding">
+      <div class="section-header">
+        <div>
+          <h2>Transit Route Carbon Planner</h2>
+          <p>Plan your route using Google Maps and compare carbon footprints of transit methods</p>
+        </div>
+      </div>
+      <div class="route-planner-container glass-panel">
+        <div class="route-inputs-col">
+          <div class="form-group">
+            <label for="route-start">Starting Point</label>
+            <input type="text" id="route-start" placeholder="e.g. Munich Central Station" required>
+          </div>
+          <div class="form-group">
+            <label for="route-end">Destination</label>
+            <input type="text" id="route-end" placeholder="e.g. Munich Airport" required>
+          </div>
+          <button id="calc-route-btn" class="btn btn-primary btn-full" style="margin-top: 1rem;">
+            🗺️ Calculate Route Carbon
+          </button>
+        </div>
+        <div class="route-results-col">
+          <div id="route-results" class="route-results-box hidden">
+            <!-- Populated via Javascript -->
+          </div>
+          <div id="route-placeholder-display" class="route-placeholder-display">
+            <span class="route-map-icon">🗺️</span>
+            <p>Enter starting point and destination to map carbon emissions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Offsets and verified marketplace -->
     <section id="offset" class="offset-section section-padding">
       <div class="offset-container glass-panel">
@@ -523,6 +558,25 @@
             <span class="globe-icon" role="img" aria-label="Earth Globe">🌍</span>
             <div class="pulsing-ring"></div>
           </div>
+        </div>
+      </div>
+      
+      <!-- IPCC Standards Hub -->
+      <div class="ipcc-standards-grid" style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+        <div class="ipcc-card glass-panel" style="padding: 1.5rem;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;" role="img" aria-label="Factory emoji">🏭</div>
+          <h4 style="color: var(--color-danger); margin-bottom: 0.5rem;">Scope 1: Direct</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Emissions from sources you directly control, such as burning petrol in your car or natural gas in your heating system.</p>
+        </div>
+        <div class="ipcc-card glass-panel" style="padding: 1.5rem;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;" role="img" aria-label="Lightning bolt emoji">⚡</div>
+          <h4 style="color: var(--color-warning); margin-bottom: 0.5rem;">Scope 2: Indirect</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Emissions from the generation of electricity, steam, heating, or cooling that you purchase and consume daily.</p>
+        </div>
+        <div class="ipcc-card glass-panel" style="padding: 1.5rem;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;" role="img" aria-label="Package box emoji">📦</div>
+          <h4 style="color: var(--color-primary); margin-bottom: 0.5rem;">Scope 3: Value Chain</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">All other indirect emissions in your supply chain, including the production of clothes, electronics, food, and public transport.</p>
         </div>
       </div>
     </section>

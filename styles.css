@@ -1495,3 +1495,120 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Route Planner Section Styling */
+.route-planner-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.route-inputs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.route-results-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  min-height: 250px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.route-placeholder-display {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.route-map-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.route-info-display {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.route-stat {
+  text-align: center;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+.route-stat-val {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: block;
+}
+
+.route-stat-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.route-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.route-comp-card {
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.route-comp-card .comp-icon {
+  font-size: 1.2rem;
+}
+
+.route-comp-card.car {
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+.route-comp-card.transit {
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+.route-comp-card.active {
+  border-color: rgba(16, 185, 129, 0.15);
+}
+
+.route-savings-alert {
+  background: rgba(16, 185, 129, 0.08);
+  border-left: 4px solid var(--color-primary);
+  padding: 0.8rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .route-planner-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+

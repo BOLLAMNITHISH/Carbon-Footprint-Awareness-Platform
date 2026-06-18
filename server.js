@@ -2,6 +2,8 @@
  * TerraTrace AI - Production Static Server
  * Binds to $PORT for Google Cloud Run container execution.
  */
+"use strict";
+
 const express = require('express');
 const path = require('path');
 const app = express();
